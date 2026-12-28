@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1a2c">
+  <title>페인 — 열네 얼굴의 밤 | FEIGN</title>
+  <meta name="description" content="동화풍 미스터리 중세 마을에서 펼쳐지는 14역할 사회적 추론 게임. 의사, 광인, 경찰, 감시자, 조사관, 함정꾼, 밀고자, 선동가, 청소부, 모함꾼, 생존자, 연쇄살인마, 폭파범, 도둑.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-screen="title" data-time="day">
+  <!-- ============ 타이틀 ============ -->
+  <section id="title-screen" class="screen title-screen">
+    <div id="title-scene" class="title-scene" aria-hidden="true"></div>
+    <div class="title-scrim" aria-hidden="true"></div>
+    <header class="title-nav">
+      <div class="brand-mini">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1d2b3d" stroke="#e0b873" stroke-width="2"/><path d="M13 19l7 10-2 8 6-4 6 4-2-8 7-10-8 2-3 6-3-6z" fill="#f1dfba" stroke="#8b5f34" stroke-width="1.2" stroke-linejoin="round"/><circle cx="19" cy="24" r="1.4" fill="#3a2a3d"/><circle cx="29" cy="24" r="1.4" fill="#3a2a3d"/></svg>
+        </span>
+        <span class="brand-text"><strong>페인</strong><small>FEIGN</small></span>
+      </div>
+      <div class="title-nav-actions">
+        <button id="title-codex-btn" class="btn btn-quiet-light">14역할 도감</button>
+        <button id="title-sound-btn" class="icon-btn sound-toggle" aria-label="소리 켜기/끄기" title="소리"></button>
+      </div>
+    </header>
+
+    <div class="title-content">
+      <p class="eyebrow"><span class="eyebrow-line"></span>동화풍 미스터리 사회적 추론 · 2021.10.23 얼리 액세스</p>
+      <h1 class="game-title"><span class="title-kr">페인</span><span class="title-en">FEIGN</span></h1>
+      <p class="title-sub">열네 얼굴의 밤, 마을의 진실을 읽어라</p>
+      <p class="title-desc">호박빛 창문 너머로 누군가 밤마다 집을 드나든다. 동화 같은 중세 마을에 숨은 사기꾼과 살인마를 찾아내고, 열네 가지 역할의 비밀을 밝혀내세요.</p>
+      <div class="title-actions">
+        <button id="btn-quick-start" class="btn btn-primary title-cta">
+          <span class="cta-copy"><span class="cta-main">홀로 모험 시작</span><span class="cta-sub">기본 10인 · AI와 즉시 플레이</span></span>
+          <span class="cta-arrow" aria-hidden="true">›</span>
+        </button>
+        <button id="btn-open-setup" class="btn btn-parchment btn-large">방 설정 · 14역할</button>
+        <button id="btn-open-online" class="btn btn-night-ghost btn-online">온라인 로비 <span class="online-tag">P2P</span></button>
+      </div>
+      <div class="title-features">
+        <span><i class="dot dot-gold"></i>14개 역할 · 전용 일러스트</span>
+        <span><i class="dot dot-red"></i>AI 주민과 추리 대결</span>
+        <span><i class="dot dot-teal"></i>밤/낮 마을 연출 · 합성 효과음</span>
+      </div>
+    </div>
+
+    <footer class="title-footer">
+      <span>“밤이 오면, 누구도 얼굴을 믿지 마라.”</span>
+      <span>HTML · CSS · Vanilla JS · 외부 의존 0</span>
+    </footer>
+  </section>
+
+  <!-- ============ 방 설정 · 14역할 도감 ============ -->
+  <section id="setup-screen" class="screen setup-screen hidden" aria-label="방 설정과 14역할 도감">
+    <header class="sub-header">
+      <button id="setup-back-btn" class="icon-btn icon-btn-light" aria-label="뒤로" title="뒤로">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="sub-title">
+        <span class="sub-eyebrow">여관 주인의 장부</span>
+        <h2>방 설정 <span class="sub-sep">·</span> 열네 얼굴의 도감</h2>
+      </div>
+      <div class="sub-actions">
+        <button class="btn btn-quiet-light btn-small sound-toggle" aria-label="소리 켜기/끄기">소리</button>
+      </div>
+    </header>
+    <div class="setup-layout">
+      <aside id="setup-panel" class="setup-panel parchment-panel" aria-label="방 설정"></aside>
+      <section class="codex-panel" aria-label="14역할 도감">
+        <div class="codex-head">
+          <div>
+            <span class="eyebrow dark">14 ROLES · 2021 EARLY ACCESS</span>
+            <h3>열네 얼굴의 도감</h3>
+            <p>역할 카드를 눌러 이번 판의 역할 풀에 넣거나 빼세요. 공용 6종의 진영은 왼쪽 장부에서 자유롭게 바꿀 수 있습니다.</p>
+          </div>
+          <div id="codex-count" class="pool-count" aria-live="polite"></div>
+        </div>
+        <div id="codex-grid" class="codex-grid"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ 역할 공개 ============ -->
+  <section id="reveal-screen" class="screen reveal-screen hidden" aria-label="역할 카드 공개">
+    <header class="reveal-top">
+      <div class="brand-mini">
+        <span class="brand-crest small" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1d2b3d" stroke="#e0b873" stroke-width="2"/><path d="M13 19l7 10-2 8 6-4 6 4-2-8 7-10-8 2-3 6-3-6z" fill="#f1dfba" stroke="#8b5f34" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>페인</strong><small>FEIGN</small></span>
+      </div>
+      <button class="btn btn-quiet-light btn-small sound-toggle" aria-label="소리 켜기/끄기">소리</button>
+    </header>
+    <div id="reveal-container" class="reveal-container"></div>
+  </section>
+
+  <!-- ============ 게임 ============ -->
+  <section id="game-screen" class="screen game-screen hidden" aria-label="마을 게임 화면">
+    <header id="game-topbar" class="game-topbar">
+      <div class="topbar-left">
+        <div class="brand-mini tiny">
+          <span class="brand-crest small" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1d2b3d" stroke="#e0b873" stroke-width="2"/><path d="M13 19l7 10-2 8 6-4 6 4-2-8 7-10-8 2-3 6-3-6z" fill="#f1dfba" stroke="#8b5f34" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-text"><strong>페인</strong><small>FEIGN</small></span>
+        </div>
+        <div id="phase-pill" class="phase-pill"><span class="phase-orb"></span><span id="phase-label">첫째 밤</span></div>
+      </div>
+      <div id="topbar-status" class="topbar-status" aria-live="polite"></div>
+      <div class="topbar-right">
+        <button id="btn-game-codex" class="btn btn-quiet-light btn-small">역할 도감</button>
+        <button id="btn-game-sound" class="icon-btn icon-btn-dark sound-toggle" aria-label="소리 켜기/끄기" title="소리"></button>
+        <button id="btn-game-exit" class="icon-btn icon-btn-dark" aria-label="타이틀로 돌아가기" title="타이틀로">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="game-layout">
+      <main class="village-panel">
+        <div id="village-stage" class="village-stage" data-time="night"></div>
+        <div class="village-vignette" aria-hidden="true"></div>
+        <div id="village-caption" class="village-caption"></div>
+        <div id="mobile-roster" class="mobile-roster" aria-label="주민 목록"></div>
+      </main>
+      <aside id="side-panel" class="side-panel" aria-label="나의 역할과 추리 수첩"></aside>
+    </div>
+  </section>
+
+  <!-- ============ 게임 종료 · 복기 ============ -->
+  <section id="gameover-screen" class="screen gameover-screen hidden" aria-label="마을의 기록">
+    <div id="gameover-container" class="gameover-container"></div>
+  </section>
+
+  <!-- ============ 오버레이 ============ -->
+  <div id="modal-root"></div>
+  <div id="transition-overlay" class="transition-overlay hidden" aria-live="polite"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+</div>
+
+<script src="js/roles.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/village.js"></script>
+<script src="js/online.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
